@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgeMaster - Detalhes Completos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f4ff;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .logo small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #9ca3af;
+            margin-left: 4px;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: #6c63ff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .dropdown-btn:hover {
+            background: #5a52d5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: white;
+            min-width: 280px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid rgba(108, 99, 255, 0.08);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid #f3f4f6;
+            background: #fafbfc;
+        }
+
+        .dropdown-header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .dropdown-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 20px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: #f5f3ff;
+            border-left-color: #6c63ff;
+        }
+
+        .dropdown-content a.active {
+            background: #f0edff;
+            border-left-color: #6c63ff;
+            color: #6c63ff;
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            color: #6b7280;
+            letter-spacing: 0.3px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .page-header .subtitle {
+            color: #6b7280;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .author-credit {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 16px;
+            background: #ede9fe;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5a52d5;
+        }
+
+        .author-credit strong {
+            font-weight: 600;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 .icon {
+            font-size: 24px;
+        }
+
+        /* ===== GRID DE ESTATÍSTICAS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            border-color: #6c63ff20;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #6c63ff;
+            line-height: 1.2;
+        }
+
+        .stat-card .number.gold {
+            color: #f59e0b;
+        }
+        .stat-card .number.pink {
+            color: #ec4899;
+        }
+        .stat-card .number.green {
+            color: #10b981;
+        }
+        .stat-card .number.cyan {
+            color: #06b6d4;
+        }
+        .stat-card .number.purple {
+            color: #8b5cf6;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .stat-card .sub-label {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+
+        /* ===== GRÁFICO CIRCULAR (CSS) ===== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .chart-box {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .chart-box h3 {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .donut-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .donut {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            position: relative;
+            background: conic-gradient(
+                #6c63ff 0% 25%,
+                #3b82f6 25% 50%,
+                #10b981 50% 75%,
+                #f59e0b 75% 90%,
+                #ec4899 90% 100%
+            );
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .donut .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .donut .center .value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .donut .center .label {
+            font-size: 10px;
+            color: #6b7280;
+        }
+
+        .donut-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .donut-legend .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .donut-legend .item .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .donut-legend .item .pct {
+            margin-left: auto;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #6c63ff, #a78bfa, #c4b5fd);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: #f9fafb;
+            border-radius: 14px;
+            border-left: 4px solid #6c63ff;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: #6c63ff;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #6c63ff;
+        }
+
+        .timeline-item .year {
+            font-size: 14px;
+            font-weight: 700;
+            color: #6c63ff;
+        }
+
+        .timeline-item .desc {
+            font-size: 14px;
+            color: #374151;
+            margin-top: 4px;
+        }
+
+        .timeline-item .detail {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-card .number {
+                font-size: 24px;
+            }
+
+            .donut-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">
+            Age<span>Master</span>
+            <small>v2.0</small>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn" id="dropdownBtn">
+                📚 Navegar
+                <span class="arrow" id="arrowIcon">▾</span>
+            </button>
+            <div class="dropdown-content" id="dropdownContent">
+                <div class="dropdown-header">
+                    <span>📖 Navegue pelas páginas</span>
+                    <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                </div>
+                <a href="index.html">
+                    <span class="emoji">🏠</span> Início
+                    <span class="badge-link">Dashboard</span>
+                </a>
+                <a href="sobre.html">
+                    <span class="emoji">ℹ️</span> Sobre
+                    <span class="badge-link">Info</span>
+                </a>
+                <a href="calculadora.html">
+                    <span class="emoji">🧮</span> Calculadora
+                    <span class="badge-link">Idade</span>
+                </a>
+                <a href="detalhes.html" class="active">
+                    <span class="emoji">📊</span> Detalhes
+                    <span class="badge-link">Estatísticas</span>
+                </a>
+                <a href="contato.html">
+                    <span class="emoji">📧</span> Contato
+                    <span class="badge-link">Suporte</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📊 Detalhes Completos</h1>
+            <p class="subtitle">Análise profunda da sua jornada de vida</p>
+            <div class="author-credit">
+                Feito por <strong>Pablo Gonçalves Santos</strong> com ajuda do <strong>DeepSeek</strong> 🚀
+            </div>
+        </div>
+
+        <!-- ===== ESTATÍSTICAS PRINCIPAIS ===== -->
+        <div class="card">
+            <h2><span class="icon">📈</span> Estatísticas da Vida</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="detYears">--</div>
+                    <div class="label">Anos</div>
+                    <div class="sub-label">de idade</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number gold" id="detMonths">--</div>
+                    <div class="label">Meses</div>
+                    <div class="sub-label">vividos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number pink" id="detWeeks">--</div>
+                    <div class="label">Semanas</div>
+                    <div class="sub-label">completas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number green" id="detDays">--</div>
+                    <div class="label">Dias</div>
+                    <div class="sub-label">de vida</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number cyan" id="detHours">--</div>
+                    <div class="label">Horas</div>
+                    <div class="sub-label">acordado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number purple" id="detMinutes">--</div>
+                    <div class="label">Minutos</div>
+                    <div class="sub-label">vivendo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="detSeconds">--</div>
+                    <div class="label">Segundos</div>
+                    <div class="sub-label">exatos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number gold" id="detHeartbeats">--</div>
+                    <div class="label">💓 Batimentos</div>
+                    <div class="sub-label">estimativa</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== GRÁFICOS ===== -->
+        <div class="card">
+            <h2><span class="icon">📊</span> Distribuição da Vida</h2>
+            <div class="chart-grid">
+                <!-- DONUT CHART -->
+                <div class="chart-box">
+                    <h3>🎯 Como você gasta seu tempo</h3>
+                    <div class="donut-container">
+                        <div class="donut" id="donutChart">
+                            <div class="center">
+                                <div class="value" id="donutTotal">--</div>
+                                <div class="label">total</div>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="item">
+                                <span class="dot" style="background:#6c63ff;"></span>
+                                Trabalho
+                                <span class="pct" id="legendWork">--</span>
+                            </div>
+                            <div class="item">
+                                <span class="dot" style="background:#3b82f6;"></span>
+                                Sono
+                                <span class="pct" id="legendSleep">--</span>
+                            </div>
+                            <div class="item">
+                                <span class="dot" style="background:#10b981;"></span>
+                                Lazer
+                                <span class="pct" id="legendLeisure">--</span>
+                            </div>
+                            <div class="item">
+                                <span class="dot" style="background:#f59e0b;"></span>
+                                Alimentação
+                                <span class="pct" id="legendFood">--</span>
+                            </div>
+                            <div class="item">
+                                <span class="dot" style="background:#ec4899;"></span>
+                                Outros
+                                <span class="pct" id="legendOther">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- METAS DE VIDA -->
+                <div class="chart-box">
+                    <h3>🎯 Metas de Vida (expectativa 80 anos)</h3>
+                    <div style="margin-top: 12px;">
+                        <div class="chart-bar" style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                            <span style="font-size:13px; color:#6b7280; width:80px;">Vivido</span>
+                            <div style="flex:1; height:28px; background:#f3f4f6; border-radius:14px; overflow:hidden;">
+                                <div id="goalBar" style="height:100%; background:linear-gradient(90deg,#6c63ff,#a78bfa); border-radius:14px; width:0%; transition:width 1s ease; display:flex; align-items:center; justify-content:flex-end; padding-right:12px; color:white; font-weight:600; font-size:13px;"></div>
+                            </div>
+                            <span style="font-size:14px; font-weight:600; color:#1a1a2e; width:60px; text-align:right;" id="goalText">0%</span>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+                            <div style="background:#f9fafb; border-radius:12px; padding:12px; text-align:center;">
+                                <div style="font-size:20px; font-weight:700; color:#6c63ff;" id="goalYearsLeft">--</div>
+                                <div style="font-size:12px; color:#6b7280;">anos restantes</div>
+                            </div>
+                            <div style="background:#f9fafb; border-radius:12px; padding:12px; text-align:center;">
+                                <div style="font-size:20px; font-weight:700; color:#f59e0b;" id="goalDaysLeft">--</div>
+                                <div style="font-size:12px; color:#6b7280;">dias restantes</div>
+                            </div>
+                            <div style="background:#f9fafb; border-radius:12px; padding:12px; text-align:center; grid-column:1/-1;">
+                                <div style="font-size:14px; color:#6b7280;" id="goalMessage">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LINHA DO TEMPO ===== -->
+        <div class="card">
+            <h2><span class="icon">⏳</span> Linha do Tempo</h2>
+            <div class="timeline" id="timelineContainer">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+
+        <!-- ===== CURIOSIDADES ===== -->
+        <div class="card">
+            <h2><span class="icon">🤯</span> Curiosidades</h2>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;" id="curiositiesGrid">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DROPDOWN =====
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            });
+        });
+
+        // ===== ATUALIZAR DETALHES =====
+        function updateAllDetails(birthValue) {
+            const birthDate = new Date(birthValue + 'T00:00:00');
+            if (isNaN(birthDate.getTime())) return;
+
+            const now = new Date();
+            const diffMs = now.getTime() - birthDate.getTime();
+
+            // Idade em anos
+            let ageY = now.getFullYear() - birthDate.getFullYear();
+            const monthNow = now.getMonth();
+            const dayNow = now.getDate();
+            const monthBirth = birthDate.getMonth();
+            const dayBirth = birthDate.getDate();
+
+            if (monthNow < monthBirth || (monthNow === monthBirth && dayNow < dayBirth)) {
+                ageY--;
+            }
+
+            const totalMonths = Math.floor(diffMs / (1000 * 60 * 60 * 24 * 30.44));
+            const totalWeeks = Math.floor(diffMs / (1000 * 60 * 60 * 24 * 7));
+            const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+            const totalMinutes = Math.floor(diffMs / (1000 * 60));
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const heartbeats = Math.floor(totalMinutes * 72);
+
+            // ===== ESTATÍSTICAS =====
+            document.getElementById('detYears').textContent = ageY;
+            document.getElementById('detMonths').textContent = totalMonths.toLocaleString('pt-BR');
+            document.getElementById('detWeeks').textContent = totalWeeks.toLocaleString('pt-BR');
+            document.getElementById('detDays').textContent = totalDays.toLocaleString('pt-BR');
+            document.getElementById('detHours').textContent = totalHours.toLocaleString('pt-BR');
+            document.getElementById('detMinutes').textContent = totalMinutes.toLocaleString('pt-BR');
+            document.getElementById('detSeconds').textContent = totalSeconds.toLocaleString('pt-BR');
+            document.getElementById('detHeartbeats').textContent = heartbeats.toLocaleString('pt-BR');
+
+            // ===== GRÁFICO DONUT =====
+            const workPct = 25;
+            const sleepPct = 33;
+            const leisurePct = 25;
+            const foodPct = 8;
+            const otherPct = 9;
+
+            const donut = document.getElementById('donutChart');
+            donut.style.background =
+                `conic-gradient(#6c63ff 0% ${workPct}%, #3b82f6 ${workPct}% ${workPct + sleepPct}%, #10b981 ${workPct + sleepPct}% ${workPct + sleepPct + leisurePct}%, #f59e0b ${workPct + sleepPct + leisurePct}% ${workPct + sleepPct + leisurePct + foodPct}%, #ec4899 ${workPct + sleepPct + leisurePct + foodPct}% 100%)`;
+
+            document.getElementById('donutTotal').textContent = '100%';
+            document.getElementById('legendWork').textContent = workPct + '%';
+            document.getElementById('legendSleep').textContent = sleepPct + '%';
+            document.getElementById('legendLeisure').textContent = leisurePct + '%';
+            document.getElementById('legendFood').textContent = foodPct + '%';
+            document.getElementById('legendOther').textContent = otherPct + '%';
+
+            // ===== METAS =====
+            const goalPct = Math.min((ageY / 80) * 100, 100);
+            document.getElementById('goalBar').style.width = goalPct + '%';
+            document.getElementById('goalBar').textContent = goalPct.toFixed(1) + '%';
+            document.getElementById('goalText').textContent = goalPct.toFixed(1) + '%';
+
+            const yearsLeft = Math.max(80 - ageY, 0);
+            const daysLeft = Math.floor(yearsLeft * 365.25);
+            document.getElementById('goalYearsLeft').textContent = yearsLeft.toFixed(1);
+            document.getElementById('goalDaysLeft').textContent = daysLeft.toLocaleString('pt-BR');
+
+            const messages = [
+                'Aproveite cada momento! 🚀',
+                'Você tem muito tempo pela frente! 🌟',
+                'Faça cada dia valer a pena! 💪',
+                'Sua jornada está apenas começando! 🌈'
+            ];
+            document.getElementById('goalMessage').textContent = messages[Math.floor(Math.random() * messages.length)];
+
+            // ===== LINHA DO TEMPO =====
+            const milestones = [
+                { year: 0, desc: '🎉 Nascimento', detail: 'Início da sua jornada' },
+                { year: 1, desc: '👶 Primeiro ano', detail: 'Primeiros passos' },
+                { year: 5, desc: '🧒 Infância', detail: 'Começo da escola' },
+                { year: 10, desc: '📚 Primeira década', detail: '10 anos de vida!' },
+                { year: 13, desc: '🧑 Adolescência', detail: 'Pré-adolescência' },
+                { year: 16, desc: '🎓 Ensino Médio', detail: 'Novas experiências' },
+                { year: 18, desc: '🚀 Maioridade', detail: '18 anos!' },
+                { year: 21, desc: '🍷 Vida adulta', detail: '21 anos' },
+                { year: 25, desc: '💼 Carreira', detail: 'Quarto de século' },
+                { year: 30, desc: '🌟 Maturidade', detail: '30 anos' },
+                { year: 40, desc: '🧘 Sabedoria', detail: '40 anos' },
+                { year: 50, desc: '📖 Meio século', detail: '50 anos!' },
+                { year: 60, desc: '👴 Experiência', detail: '60 anos' },
+                { year: 70, desc: '🏆 Conquistas', detail: '70 anos' },
+                { year: 80, desc: '🎯 Meta', detail: '80 anos' },
+            ];
+
+            const timelineContainer = document.getElementById('timelineContainer');
+            timelineContainer.innerHTML = '';
+
+            let displayed = 0;
+            milestones.forEach(m => {
+                if (m.year <= ageY) {
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item';
+                    item.innerHTML = `
+                        <div class="year">${m.year} anos</div>
+                        <div class="desc">${m.desc}</div>
+                        <div class="detail">${m.detail}</div>
+                    `;
+                    if (m.year === ageY) {
+                        item.style.borderLeftColor = '#f59e0b';
+                        item.querySelector('.year').style.color = '#f59e0b';
+                    }
+                    timelineContainer.appendChild(item);
+                    displayed++;
+                }
+            });
+
+            if (displayed === 0) {
+                timelineContainer.innerHTML =
+                    `<div style="text-align:center; padding:20px; color:#6b7280;">Nenhum marco ainda. Continue vivendo! 🌟</div>`;
+            }
+
+            // ===== CURIOSIDADES =====
+            const curiosities = [
+                { icon: '🌍', label: 'Voltas ao Sol', value: ageY },
+                { icon: '🌙', label: 'Luas cheias', value: Math.floor(totalDays / 29.5).toLocaleString('pt-BR') },
+                { icon: '🍕', label: 'Refeições', value: Math.floor(totalDays * 3).toLocaleString('pt-BR') },
+                { icon: '💧', label: 'Litros de água', value: Math.floor(totalDays * 2.5).toLocaleString('pt-BR') + 'L' },
+                { icon: '😴', label: 'Dias dormindo', value: Math.floor(totalDays * 8 / 24).toLocaleString('pt-BR') },
+                { icon: '💓', label: 'Batimentos', value: heartbeats.toLocaleString('pt-BR') },
+                { icon: '👣', label: 'Passos (estimativa)', value: Math.floor(totalDays * 8000).toLocaleString('pt-BR') },
+                { icon: '📚', label: 'Livros lidos (média)', value: Math.floor(ageY * 12).toLocaleString('pt-BR') },
+            ];
+
+            const grid = document.getElementById('curiositiesGrid');
+            grid.innerHTML = '';
+            curiosities.forEach(c => {
+                const div = document.createElement('div');
+                div.style.cssText =
+                    'background:#f9fafb; border-radius:14px; padding:16px; text-align:center; transition:all 0.2s;';
+                div.innerHTML = `
+                    <div style="font-size:28px; margin-bottom:6px;">${c.icon}</div>
+                    <div style="font-size:20px; font-weight:700; color:#1a1a2e;">${c.value}</div>
+                    <div style="font-size:12px; color:#6b7280;">${c.label}</div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        // ===== CARREGA DO LOCALSTORAGE =====
+        window.onload = function() {
+            const birthValue = localStorage.getItem('ageMasterBirthdate');
+            if (birthValue) {
+                updateAllDetails(birthValue);
+            } else {
+                document.querySelector('.card').innerHTML =
+                    `<div style="text-align:center; padding:40px; color:#6b7280;">
+                        <div style="font-size:48px; margin-bottom:12px;">📅</div>
+                        <h3 style="color:#1a1a2e;">Nenhuma data selecionada</h3>
+                        <p>Vá para a <a href="calculadora.html" style="color:#6c63ff; font-weight:600;">Calculadora</a> e calcule sua idade primeiro!</p>
+                    </div>`;
+            }
+        };
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'ageMasterBirthdate' && e.newValue) {
+                updateAllDetails(e.newValue);
+            }
+        });
+    </script>
+
+</body>
+</html>

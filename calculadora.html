@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgeMaster - Calculadora Avançada</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f4ff;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .topbar {
+            background: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .logo small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #9ca3af;
+            margin-left: 4px;
+        }
+
+        /* ===== DROPDOWN ===== */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: #6c63ff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .dropdown-btn:hover {
+            background: #5a52d5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: white;
+            min-width: 280px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid rgba(108, 99, 255, 0.08);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid #f3f4f6;
+            background: #fafbfc;
+        }
+
+        .dropdown-header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .dropdown-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 20px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: #f5f3ff;
+            border-left-color: #6c63ff;
+        }
+
+        .dropdown-content a.active {
+            background: #f0edff;
+            border-left-color: #6c63ff;
+            color: #6c63ff;
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            color: #6b7280;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-link.green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .page-header .subtitle {
+            color: #6b7280;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        /* ===== GRID PRINCIPAL ===== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+        }
+
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        /* ===== INPUT ===== */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .date-input-wrapper {
+            position: relative;
+        }
+
+        .date-input-wrapper input[type="date"] {
+            width: 100%;
+            padding: 16px 18px;
+            padding-right: 50px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.25s;
+            background: #fafbfc;
+            color: #1a1a2e;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .date-input-wrapper input[type="date"]:focus {
+            border-color: #6c63ff;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+        }
+
+        .date-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #6c63ff, #5a52d5);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(108, 99, 255, 0.35);
+        }
+
+        .error {
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .error.show {
+            display: flex;
+        }
+
+        /* ===== RESULTADOS ===== */
+        .results {
+            display: none;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 2px solid #f3f4f6;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== IDADE PRINCIPAL ===== */
+        .age-hero {
+            text-align: center;
+            padding: 12px 0 20px;
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .age-hero .number {
+            font-size: 72px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6c63ff, #4a42b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .age-hero .label {
+            font-size: 18px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .age-hero .sub-info {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        /* ===== GRID DE ESTATÍSTICAS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .stat-item {
+            background: #f9fafb;
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .stat-item:hover {
+            background: #f3f4f6;
+            border-color: #e5e7eb;
+        }
+
+        .stat-item .number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #6c63ff;
+        }
+
+        .stat-item .label {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .stat-item.highlight {
+            background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+            border-color: #6c63ff20;
+        }
+
+        .stat-item .number.gold {
+            color: #f59e0b;
+        }
+
+        .stat-item .number.pink {
+            color: #ec4899;
+        }
+
+        .stat-item .number.green {
+            color: #10b981;
+        }
+
+        /* ===== BARRA DE VIDA ===== */
+        .life-bar {
+            margin: 20px 0;
+        }
+
+        .life-bar .label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+
+        .life-bar .bar-track {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .life-bar .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6c63ff, #a78bfa);
+            border-radius: 10px;
+            transition: width 1s ease;
+            width: 0%;
+        }
+
+        .life-bar .bar-fill.gold {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        /* ===== BIRTHDAY COUNTDOWN ===== */
+        .birthday-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 16px;
+            padding: 18px 20px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .birthday-box .label {
+            font-size: 13px;
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        .birthday-box .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #78350f;
+            margin-top: 4px;
+        }
+
+        .birthday-box .sub-value {
+            font-size: 14px;
+            color: #92400e;
+            opacity: 0.8;
+        }
+
+        /* ===== GRÁFICO DE BARRAS ===== */
+        .chart-container {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f3f4f6;
+        }
+
+        .chart-container h3 {
+            font-size: 16px;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .chart-bar .label {
+            font-size: 13px;
+            color: #6b7280;
+            width: 80px;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        .chart-bar .track {
+            flex: 1;
+            height: 22px;
+            background: #f3f4f6;
+            border-radius: 11px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-bar .fill {
+            height: 100%;
+            border-radius: 11px;
+            transition: width 1.2s ease;
+            width: 0%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .chart-bar .fill.purple {
+            background: linear-gradient(90deg, #6c63ff, #a78bfa);
+        }
+        .chart-bar .fill.blue {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+        .chart-bar .fill.green {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+        .chart-bar .fill.gold {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+        .chart-bar .fill.pink {
+            background: linear-gradient(90deg, #ec4899, #f472b6);
+        }
+        .chart-bar .fill.cyan {
+            background: linear-gradient(90deg, #06b6d4, #22d3ee);
+        }
+
+        .chart-bar .value-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+            width: 70px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        /* ===== QUICK FACTS ===== */
+        .quick-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .fact-item {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fact-item .icon {
+            font-size: 24px;
+        }
+
+        .fact-item .info {
+            flex: 1;
+        }
+
+        .fact-item .info .value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .fact-item .info .label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .age-hero .number {
+                font-size: 48px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .quick-facts {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-bar .label {
+                width: 60px;
+                font-size: 11px;
+            }
+
+            .chart-bar .value-text {
+                width: 50px;
+                font-size: 12px;
+            }
+
+            .birthday-box .value {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .age-hero .number {
+                font-size: 38px;
+            }
+
+            .chart-bar {
+                flex-wrap: wrap;
+            }
+
+            .chart-bar .track {
+                flex: 1 1 100%;
+                order: 2;
+            }
+
+            .chart-bar .value-text {
+                order: 3;
+                text-align: left;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <div class="logo">
+            Age<span>Master</span>
+            <small>v2.0</small>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn" id="dropdownBtn">
+                📚 Navegar
+                <span class="arrow" id="arrowIcon">▾</span>
+            </button>
+            <div class="dropdown-content" id="dropdownContent">
+                <div class="dropdown-header">
+                    <span>📖 Navegue pelas páginas</span>
+                    <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                </div>
+                <a href="index.html">
+                    <span class="emoji">🏠</span> Início
+                    <span class="badge-link">Dashboard</span>
+                </a>
+                <a href="sobre.html">
+                    <span class="emoji">ℹ️</span> Sobre
+                    <span class="badge-link">Info</span>
+                </a>
+                <a href="calculadora.html" class="active">
+                    <span class="emoji">🧮</span> Calculadora
+                    <span class="badge-link green">Idade</span>
+                </a>
+                <a href="detalhes.html">
+                    <span class="emoji">📊</span> Detalhes
+                    <span class="badge-link">Estatísticas</span>
+                </a>
+                <a href="contato.html">
+                    <span class="emoji">📧</span> Contato
+                    <span class="badge-link">Suporte</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+        <div class="page-header">
+            <h1>🧮 Calculadora Avançada</h1>
+            <p class="subtitle">Descubra todos os detalhes da sua idade com precisão</p>
+        </div>
+
+        <div class="main-grid">
+            <!-- COLUDA ESQUERDA: INPUT E RESULTADOS -->
+            <div class="card card-full">
+                <div class="input-group">
+                    <label for="birthdate">📅 Data de Nascimento</label>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="birthdate" />
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calculateAge()">▶ Calcular Idade</button>
+                <div class="error" id="errorMsg">
+                    ⚠️ <span id="errorText">Por favor, selecione uma data válida.</span>
+                </div>
+
+                <!-- RESULTADOS -->
+                <div class="results" id="results">
+                    <!-- IDADE PRINCIPAL -->
+                    <div class="age-hero">
+                        <div class="number" id="ageYears">--</div>
+                        <div class="label">anos de idade</div>
+                        <div class="sub-info" id="birthInfo">Nascido em --</div>
+                    </div>
+
+                    <!-- GRID ESTATÍSTICAS -->
+                    <div class="stats-grid">
+                        <div class="stat-item highlight">
+                            <div class="number" id="ageMonths">--</div>
+                            <div class="label">Meses</div>
+                        </div>
+                        <div class="stat-item highlight">
+                            <div class="number" id="ageWeeks">--</div>
+                            <div class="label">Semanas</div>
+                        </div>
+                        <div class="stat-item highlight">
+                            <div class="number" id="ageDays">--</div>
+                            <div class="label">Dias</div>
+                        </div>
+                        <div class="stat-item highlight">
+                            <div class="number" id="ageHours">--</div>
+                            <div class="label">Horas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number pink" id="ageMinutes">--</div>
+                            <div class="label">Minutos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number gold" id="ageSeconds">--</div>
+                            <div class="label">Segundos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number green" id="ageHeartbeats">--</div>
+                            <div class="label">💓 Batimentos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number" id="ageSleep">--</div>
+                            <div class="label">😴 Dias dormidos</div>
+                        </div>
+                    </div>
+
+                    <!-- BARRA DE VIDA -->
+                    <div class="life-bar">
+                        <div class="label-row">
+                            <span>⏳ Progresso da vida (expectativa 80 anos)</span>
+                            <span id="lifePercent">0%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="lifeBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- PRÓXIMO ANIVERSÁRIO -->
+                    <div class="birthday-box">
+                        <div class="label">🎂 Próximo Aniversário</div>
+                        <div class="value" id="nextBirthday">--</div>
+                        <div class="sub-value" id="birthdayDetail">--</div>
+                    </div>
+
+                    <!-- QUICK FACTS -->
+                    <div class="quick-facts">
+                        <div class="fact-item">
+                            <span class="icon">🌍</span>
+                            <div class="info">
+                                <div class="value" id="factPlanet">--</div>
+                                <div class="label">Voltas ao redor do Sol</div>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="icon">🌙</span>
+                            <div class="info">
+                                <div class="value" id="factMoon">--</div>
+                                <div class="label">Luas cheias vistas</div>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="icon">🍕</span>
+                            <div class="info">
+                                <div class="value" id="factMeals">--</div>
+                                <div class="label">Refeições (estimativa)</div>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <span class="icon">💧</span>
+                            <div class="info">
+                                <div class="value" id="factWater">--</div>
+                                <div class="label">Litros de água bebidos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRÁFICO DE BARRAS -->
+                    <div class="chart-container">
+                        <h3>📊 Distribuição da sua vida</h3>
+                        <div class="chart-bar">
+                            <span class="label">Trabalho</span>
+                            <div class="track">
+                                <div class="fill purple" id="chartWork" style="width:0%">--</div>
+                            </div>
+                            <span class="value-text" id="chartWorkText">--</span>
+                        </div>
+                        <div class="chart-bar">
+                            <span class="label">Sono</span>
+                            <div class="track">
+                                <div class="fill blue" id="chartSleep" style="width:0%">--</div>
+                            </div>
+                            <span class="value-text" id="chartSleepText">--</span>
+                        </div>
+                        <div class="chart-bar">
+                            <span class="label">Lazer</span>
+                            <div class="track">
+                                <div class="fill green" id="chartLeisure" style="width:0%">--</div>
+                            </div>
+                            <span class="value-text" id="chartLeisureText">--</span>
+                        </div>
+                        <div class="chart-bar">
+                            <span class="label">Comida</span>
+                            <div class="track">
+                                <div class="fill gold" id="chartFood" style="width:0%">--</div>
+                            </div>
+                            <span class="value-text" id="chartFoodText">--</span>
+                        </div>
+                        <div class="chart-bar">
+                            <span class="label">Outros</span>
+                            <div class="track">
+                                <div class="fill pink" id="chartOther" style="width:0%">--</div>
+                            </div>
+                            <span class="value-text" id="chartOtherText">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ===== DROPDOWN =====
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            });
+        });
+
+        // ===== CÁLCULO COMPLETO =====
+        function calculateAge() {
+            const birthInput = document.getElementById('birthdate');
+            const errorMsg = document.getElementById('errorMsg');
+            const errorText = document.getElementById('errorText');
+            const results = document.getElementById('results');
+
+            const birthValue = birthInput.value;
+
+            if (!birthValue) {
+                errorText.textContent = 'Por favor, selecione uma data de nascimento.';
+                errorMsg.classList.add('show');
+                results.classList.remove('show');
+                return;
+            }
+
+            const birthDate = new Date(birthValue + 'T00:00:00');
+            if (isNaN(birthDate.getTime())) {
+                errorText.textContent = 'Data inválida. Tente novamente.';
+                errorMsg.classList.add('show');
+                results.classList.remove('show');
+                return;
+            }
+
+            const now = new Date();
+            if (birthDate > now) {
+                errorText.textContent = 'A data não pode ser no futuro.';
+                errorMsg.classList.add('show');
+                results.classList.remove('show');
+                return;
+            }
+
+            errorMsg.classList.remove('show');
+            results.classList.add('show');
+
+            const diffMs = now.getTime() - birthDate.getTime();
+
+            // ===== IDADE EM ANOS =====
+            let ageY = now.getFullYear() - birthDate.getFullYear();
+            const monthNow = now.getMonth();
+            const dayNow = now.getDate();
+            const monthBirth = birthDate.getMonth();
+            const dayBirth = birthDate.getDate();
+
+            if (monthNow < monthBirth || (monthNow === monthBirth && dayNow < dayBirth)) {
+                ageY--;
+            }
+
+            // ===== DETALHES =====
+            const totalMonths = Math.floor(diffMs / (1000 * 60 * 60 * 24 * 30.44));
+            const totalWeeks = Math.floor(diffMs / (1000 * 60 * 60 * 24 * 7));
+            const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+            const totalMinutes = Math.floor(diffMs / (1000 * 60));
+            const totalSeconds = Math.floor(diffMs / 1000);
+
+            // ===== ESTIMATIVAS =====
+            const heartbeats = Math.floor(totalMinutes * 72);
+            const sleepDays = Math.floor(totalDays * 8 / 24);
+            const meals = Math.floor(totalDays * 3);
+            const waterLiters = Math.floor(totalDays * 2.5);
+            const moonCycles = Math.floor(totalDays / 29.5);
+
+            // ===== PRÓXIMO ANIVERSÁRIO =====
+            let nextBirth = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+            if (nextBirth < now) {
+                nextBirth.setFullYear(nextBirth.getFullYear() + 1);
+            }
+
+            const diffNext = nextBirth.getTime() - now.getTime();
+            const daysToBirth = Math.floor(diffNext / (1000 * 60 * 60 * 24));
+            const hoursToBirth = Math.floor((diffNext % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minsToBirth = Math.floor((diffNext % (1000 * 60 * 60)) / (1000 * 60));
+            const secsToBirth = Math.floor((diffNext % (1000 * 60)) / 1000);
+
+            // ===== EXIBE IDADE =====
+            document.getElementById('ageYears').textContent = ageY;
+            document.getElementById('birthInfo').textContent =
+                `Nascido em ${birthDate.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}`;
+
+            // ===== EXIBE ESTATÍSTICAS =====
+            document.getElementById('ageMonths').textContent = totalMonths.toLocaleString('pt-BR');
+            document.getElementById('ageWeeks').textContent = totalWeeks.toLocaleString('pt-BR');
+            document.getElementById('ageDays').textContent = totalDays.toLocaleString('pt-BR');
+            document.getElementById('ageHours').textContent = totalHours.toLocaleString('pt-BR');
+            document.getElementById('ageMinutes').textContent = totalMinutes.toLocaleString('pt-BR');
+            document.getElementById('ageSeconds').textContent = totalSeconds.toLocaleString('pt-BR');
+            document.getElementById('ageHeartbeats').textContent = heartbeats.toLocaleString('pt-BR');
+            document.getElementById('ageSleep').textContent = sleepDays.toLocaleString('pt-BR');
+
+            // ===== BARRA DE VIDA =====
+            const lifePercent = Math.min((ageY / 80) * 100, 100);
+            document.getElementById('lifePercent').textContent = lifePercent.toFixed(1) + '%';
+            document.getElementById('lifeBar').style.width = lifePercent + '%';
+
+            // ===== PRÓXIMO ANIVERSÁRIO =====
+            let birthdayText = '';
+            if (daysToBirth === 0 && hoursToBirth === 0 && minsToBirth === 0 && secsToBirth === 0) {
+                birthdayText = '🎉 HOJE É SEU ANIVERSÁRIO! PARABÉNS! 🎉';
+                document.getElementById('birthdayDetail').textContent = '🎊 Aproveite seu dia especial!';
+            } else {
+                const parts = [];
+                if (daysToBirth > 0) parts.push(`${daysToBirth}d`);
+                if (hoursToBirth > 0) parts.push(`${hoursToBirth}h`);
+                if (minsToBirth > 0) parts.push(`${minsToBirth}m`);
+                if (secsToBirth > 0) parts.push(`${secsToBirth}s`);
+                birthdayText = parts.join(' ');
+                document.getElementById('birthdayDetail').textContent =
+                    `Faltam ${daysToBirth} dias para completar ${ageY + 1} anos`;
+            }
+            document.getElementById('nextBirthday').textContent = birthdayText;
+
+            // ===== QUICK FACTS =====
+            document.getElementById('factPlanet').textContent = ageY + ' anos';
+            document.getElementById('factMoon').textContent = moonCycles.toLocaleString('pt-BR');
+            document.getElementById('factMeals').textContent = meals.toLocaleString('pt-BR');
+            document.getElementById('factWater').textContent = waterLiters.toLocaleString('pt-BR') + 'L';
+
+            // ===== GRÁFICO =====
+            const workPercent = Math.min(((totalHours * 0.25) / totalHours) * 100, 30);
+            const sleepPercent = Math.min(((totalHours * 0.33) / totalHours) * 100, 33);
+            const leisurePercent = Math.min(((totalHours * 0.25) / totalHours) * 100, 25);
+            const foodPercent = Math.min(((totalHours * 0.08) / totalHours) * 100, 8);
+            const otherPercent = Math.max(100 - (workPercent + sleepPercent + leisurePercent + foodPercent), 4);
+
+            const chartItems = [
+                { id: 'chartWork', text: 'chartWorkText', value: workPercent, label: 'Trabalho' },
+                { id: 'chartSleep', text: 'chartSleepText', value: sleepPercent, label: 'Sono' },
+                { id: 'chartLeisure', text: 'chartLeisureText', value: leisurePercent, label: 'Lazer' },
+                { id: 'chartFood', text: 'chartFoodText', value: foodPercent, label: 'Comida' },
+                { id: 'chartOther', text: 'chartOtherText', value: otherPercent, label: 'Outros' },
+            ];
+
+            chartItems.forEach(item => {
+                const el = document.getElementById(item.id);
+                const textEl = document.getElementById(item.text);
+                const val = Math.round(item.value);
+                el.style.width = val + '%';
+                el.textContent = val + '%';
+                textEl.textContent = val + '%';
+            });
+
+            // Salva no localStorage
+            localStorage.setItem('ageMasterBirthdate', birthValue);
+        }
+
+        // Enter para calcular
+        document.getElementById('birthdate').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                calculateAge();
+            }
+        });
+    </script>
+
+</body>
+</html>

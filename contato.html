@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgeMaster - Contato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f4ff;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .logo small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #9ca3af;
+            margin-left: 4px;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: #6c63ff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .dropdown-btn:hover {
+            background: #5a52d5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: white;
+            min-width: 280px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid rgba(108, 99, 255, 0.08);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid #f3f4f6;
+            background: #fafbfc;
+        }
+
+        .dropdown-header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .dropdown-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 20px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: #f5f3ff;
+            border-left-color: #6c63ff;
+        }
+
+        .dropdown-content a.active {
+            background: #f0edff;
+            border-left-color: #6c63ff;
+            color: #6c63ff;
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            color: #6b7280;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-link.pink {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .page-header .subtitle {
+            color: #6b7280;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 36px 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+        }
+
+        .card h1 {
+            font-size: 28px;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .card h1 span {
+            color: #6c63ff;
+        }
+
+        .card .sub {
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .contact-item:hover {
+            background: #f3f4f6;
+            transform: translateX(4px);
+        }
+
+        .contact-item .icon {
+            font-size: 24px;
+        }
+
+        .contact-item .info {
+            flex: 1;
+        }
+
+        .contact-item .info h4 {
+            font-size: 15px;
+            color: #1a1a2e;
+        }
+
+        .contact-item .info p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .contact-item .action {
+            color: #6c63ff;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contact-item .action:hover {
+            text-decoration: underline;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 14px;
+            border: 2px solid #e5e7eb;
+            text-decoration: none;
+            color: #1a1a2e;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .social-btn:hover {
+            border-color: #6c63ff;
+            background: #f5f3ff;
+            transform: translateY(-2px);
+        }
+
+        .author-credit {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 16px;
+            background: #ede9fe;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5a52d5;
+        }
+
+        .author-credit strong {
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 24px 18px;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item {
+                flex-wrap: wrap;
+            }
+
+            .contact-item .action {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">
+            Age<span>Master</span>
+            <small>v1.0</small>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn" id="dropdownBtn">
+                📚 Navegar
+                <span class="arrow" id="arrowIcon">▾</span>
+            </button>
+            <div class="dropdown-content" id="dropdownContent">
+                <div class="dropdown-header">
+                    <span>📖 Navegue pelas páginas</span>
+                    <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                </div>
+                <a href="index.html">
+                    <span class="emoji">🏠</span> Início
+                    <span class="badge-link">Dashboard</span>
+                </a>
+                <a href="sobre.html">
+                    <span class="emoji">ℹ️</span> Sobre
+                    <span class="badge-link">Info</span>
+                </a>
+                <a href="calculadora.html">
+                    <span class="emoji">🧮</span> Calculadora
+                    <span class="badge-link">Idade</span>
+                </a>
+                <a href="detalhes.html">
+                    <span class="emoji">📊</span> Detalhes
+                    <span class="badge-link">Estatísticas</span>
+                </a>
+                <a href="contato.html" class="active">
+                    <span class="emoji">📧</span> Contato
+                    <span class="badge-link pink">Suporte</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📧 Fale Conosco</h1>
+            <p class="subtitle">Tem dúvidas ou sugestões? Entre em contato!</p>
+            <div class="author-credit">
+                Feito por <strong>Pablo Gonçalves Santos</strong> com ajuda do <strong>DeepSeek</strong> 🚀
+            </div>
+        </div>
+
+        <div class="card">
+            <h1>📧 <span>Contato</span></h1>
+            <p class="sub">Estamos aqui para ajudar!</p>
+
+            <div class="contact-item">
+                <div class="icon">📧</div>
+                <div class="info">
+                    <h4>E-mail</h4>
+                    <p>contato@agemaster.com</p>
+                </div>
+                <a href="mailto:contato@agemaster.com" class="action">Enviar →</a>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon">📱</div>
+                <div class="info">
+                    <h4>WhatsApp</h4>
+                    <p>(11) 99999-9999</p>
+                </div>
+                <a href="#" class="action">Conversar →</a>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon">🐦</div>
+                <div class="info">
+                    <h4>Twitter / X</h4>
+                    <p>@agemaster_br</p>
+                </div>
+                <a href="#" class="action">Seguir →</a>
+            </div>
+
+            <h3 style="margin: 24px 0 12px; color: #1a1a2e; font-size: 16px;">🌐 Redes Sociais</h3>
+            <div class="social-grid">
+                <a href="#" class="social-btn">📘 Facebook</a>
+                <a href="#" class="social-btn">📸 Instagram</a>
+                <a href="#" class="social-btn">💼 LinkedIn</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            });
+        });
+    </script>
+
+</body>
+</html>

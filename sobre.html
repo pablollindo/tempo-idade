@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgeMaster - Sobre</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f4ff;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .topbar {
+            background: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .logo small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #9ca3af;
+            margin-left: 4px;
+        }
+
+        /* ===== DROPDOWN ===== */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: #6c63ff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .dropdown-btn:hover {
+            background: #5a52d5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .dropdown-btn .arrow {
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-btn .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            background: white;
+            min-width: 280px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            animation: slideDown 0.3s ease;
+            border: 1px solid rgba(108, 99, 255, 0.08);
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid #f3f4f6;
+            background: #fafbfc;
+        }
+
+        .dropdown-header span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .dropdown-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 20px;
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-content a:hover {
+            background: #f5f3ff;
+            border-left-color: #6c63ff;
+        }
+
+        .dropdown-content a.active {
+            background: #f0edff;
+            border-left-color: #6c63ff;
+            color: #6c63ff;
+        }
+
+        .dropdown-content a .emoji {
+            font-size: 18px;
+        }
+
+        .badge-link {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            color: #6b7280;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .page-header .subtitle {
+            color: #6b7280;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .author-credit {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 16px;
+            background: #ede9fe;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5a52d5;
+        }
+
+        .author-credit strong {
+            font-weight: 600;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 .icon {
+            font-size: 24px;
+        }
+
+        .card p {
+            color: #4b5563;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: linear-gradient(135deg, #6c63ff, #4a42b8);
+            border-radius: 24px;
+            padding: 48px 40px;
+            color: white;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .hero-section .icon-big {
+            font-size: 64px;
+            margin-bottom: 12px;
+        }
+
+        .hero-section h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .hero-section .badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            font-size: 14px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            border-color: #6c63ff20;
+            background: #f5f3ff;
+        }
+
+        .feature-card .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h4 {
+            font-size: 16px;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ===== TECH STACK ===== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .tech-item {
+            background: #f9fafb;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .tech-item:hover {
+            background: #f3f4f6;
+        }
+
+        .tech-item .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .tech-item .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .tech-item .desc {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #6c63ff, #a78bfa, #c4b5fd);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: #f9fafb;
+            border-radius: 14px;
+            border-left: 4px solid #6c63ff;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: #6c63ff;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #6c63ff;
+        }
+
+        .timeline-item .year {
+            font-size: 14px;
+            font-weight: 700;
+            color: #6c63ff;
+        }
+
+        .timeline-item .desc {
+            font-size: 14px;
+            color: #374151;
+            margin-top: 4px;
+        }
+
+        .timeline-item .detail {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 16px;
+        }
+
+        .stat-box .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #6c63ff;
+        }
+
+        .stat-box .label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-item {
+            border-bottom: 1px solid #f3f4f6;
+            padding: 16px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item .question {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .faq-item .question .toggle {
+            margin-left: auto;
+            transition: transform 0.3s;
+            color: #6b7280;
+        }
+
+        .faq-item .question .toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .faq-item .answer {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-top: 8px;
+            display: none;
+            padding-left: 30px;
+        }
+
+        .faq-item .answer.show {
+            display: block;
+            animation: fadeUp 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .dropdown-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-content {
+                right: auto;
+                left: 0;
+                width: 100%;
+                min-width: auto;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .hero-section {
+                padding: 32px 20px;
+            }
+
+            .hero-section h1 {
+                font-size: 28px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <div class="logo">
+            Age<span>Master</span>
+            <small>v2.0</small>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn" id="dropdownBtn">
+                📚 Navegar
+                <span class="arrow" id="arrowIcon">▾</span>
+            </button>
+            <div class="dropdown-content" id="dropdownContent">
+                <div class="dropdown-header">
+                    <span>📖 Navegue pelas páginas</span>
+                    <button class="dropdown-close" id="dropdownClose" title="Fechar menu">✕</button>
+                </div>
+                <a href="index.html">
+                    <span class="emoji">🏠</span> Início
+                    <span class="badge-link">Dashboard</span>
+                </a>
+                <a href="sobre.html" class="active">
+                    <span class="emoji">ℹ️</span> Sobre
+                    <span class="badge-link">Info</span>
+                </a>
+                <a href="calculadora.html">
+                    <span class="emoji">🧮</span> Calculadora
+                    <span class="badge-link">Idade</span>
+                </a>
+                <a href="detalhes.html">
+                    <span class="emoji">📊</span> Detalhes
+                    <span class="badge-link">Estatísticas</span>
+                </a>
+                <a href="contato.html">
+                    <span class="emoji">📧</span> Contato
+                    <span class="badge-link">Suporte</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <div class="hero-section">
+            <div class="icon-big">🚀</div>
+            <h1>Sobre o AgeMaster</h1>
+            <p>
+                Uma ferramenta poderosa e precisa para calcular sua idade
+                e descobrir estatísticas fascinantes sobre sua vida.
+            </p>
+            <div class="badge">
+                ⚡ Versão 2.0 • Atualizado em 2026
+            </div>
+        </div>
+
+        <!-- ===== MISSÃO ===== -->
+        <div class="card">
+            <h2><span class="icon">🎯</span> Nossa Missão</h2>
+            <p>
+                O <strong>AgeMaster</strong> nasceu com o propósito de transformar algo simples
+                — calcular a idade — em uma experiência rica em informações e insights.
+                Acreditamos que cada dia vivido merece ser celebrado e compreendido
+                em todos os seus detalhes.
+            </p>
+            <p>
+                Nossa ferramenta vai além dos números: oferecemos uma visão
+                completa da sua jornada, com estatísticas, gráficos e curiosidades
+                que fazem você refletir sobre o tempo e a vida.
+            </p>
+        </div>
+
+        <!-- ===== FEATURES ===== -->
+        <div class="card">
+            <h2><span class="icon">✨</span> O que o AgeMaster oferece</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="icon">📅</span>
+                    <h4>Cálculo Preciso</h4>
+                    <p>Idade em anos, meses, semanas, dias, horas, minutos e segundos</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📊</span>
+                    <h4>Gráficos Interativos</h4>
+                    <p>Visualize a distribuição da sua vida com gráficos modernos</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🎂</span>
+                    <h4>Próximo Aniversário</h4>
+                    <p>Contagem regressiva em tempo real para seu próximo aniversário</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">💓</span>
+                    <h4>Estatísticas de Vida</h4>
+                    <p>Batimentos cardíacos, refeições, litros de água e muito mais</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">⏳</span>
+                    <h4>Linha do Tempo</h4>
+                    <p>Marque os momentos importantes da sua jornada</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🔒</span>
+                    <h4>Privacidade Total</h4>
+                    <p>Seus dados são processados localmente, sem servidores</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TECNOLOGIAS ===== -->
+        <div class="card">
+            <h2><span class="icon">🛠️</span> Tecnologias Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <span class="icon">📄</span>
+                    <div class="name">HTML5</div>
+                    <div class="desc">Estrutura semântica</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎨</span>
+                    <div class="name">CSS3</div>
+                    <div class="desc">Design moderno e responsivo</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">⚡</span>
+                    <div class="name">JavaScript</div>
+                    <div class="desc">Lógica e interatividade</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">📊</span>
+                    <div class="name">CSS Charts</div>
+                    <div class="desc">Gráficos nativos</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">💾</span>
+                    <div class="name">localStorage</div>
+                    <div class="desc">Persistência de dados</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">📱</span>
+                    <div class="name">Responsivo</div>
+                    <div class="desc">Mobile-first design</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎯</span>
+                    <div class="name">Inter Font</div>
+                    <div class="desc">Tipografia profissional</div>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🔒</span>
+                    <div class="name">Zero Dependências</div>
+                    <div class="desc">Sem bibliotecas externas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ESTATÍSTICAS DO PROJETO ===== -->
+        <div class="card">
+            <h2><span class="icon">📈</span> Números do AgeMaster</h2>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="number">5</div>
+                    <div class="label">Páginas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15+</div>
+                    <div class="label">Métricas de idade</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">8</div>
+                    <div class="label">Gráficos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Responsivo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LINHA DO TEMPO DO PROJETO ===== -->
+        <div class="card">
+            <h2><span class="icon">⏳</span> História do AgeMaster</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">2026 • Janeiro</div>
+                    <div class="desc">🚀 Lançamento da Versão 1.0</div>
+                    <div class="detail">Primeira versão com cálculo básico de idade</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2026 • Fevereiro</div>
+                    <div class="desc">📊 Versão 1.5 - Estatísticas</div>
+                    <div class="detail">Adicionado meses, semanas, dias, horas e minutos</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2026 • Março</div>
+                    <div class="desc">🎨 Versão 2.0 - Design Profissional</div>
+                    <div class="detail">Interface moderna com glassmorphism e animações</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2026 • Abril</div>
+                    <div class="desc">📈 Versão 2.5 - Gráficos e Detalhes</div>
+                    <div class="detail">Gráficos de barras, donut charts e linha do tempo</div>
+                </div>
+                <div class="timeline-item" style="border-left-color:#f59e0b;">
+                    <div class="year" style="color:#f59e0b;">2026 • Junho</div>
+                    <div class="desc">🌟 Versão 3.0 - AgeMaster Completo</div>
+                    <div class="detail">Sistema multi-páginas com dashboard e métricas avançadas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FAQ ===== -->
+        <div class="card">
+            <h2><span class="icon">❓</span> Perguntas Frequentes</h2>
+
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    Como o AgeMaster calcula minha idade?
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="answer">
+                    O AgeMaster calcula sua idade com base na diferença entre a data atual
+                    e sua data de nascimento. Todos os cálculos são feitos localmente no seu
+                    navegador, garantindo precisão e privacidade.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    Meus dados são armazenados em algum servidor?
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="answer">
+                    Não! Todos os dados são processados exclusivamente no seu navegador.
+                    Apenas a data de nascimento é salva localmente (localStorage) para que
+                    você não precise digitar novamente ao navegar entre as páginas.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    As estimativas como batimentos e refeições são precisas?
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="answer">
+                    São estimativas baseadas em médias populacionais (72 batimentos/minuto,
+                    3 refeições/dia, 8h de sono/dia, etc). Os valores são aproximados e
+                    servem apenas para fins de curiosidade e entretenimento.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    O AgeMaster funciona offline?
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="answer">
+                    Sim! Como todas as páginas são arquivos HTML estáticos e não dependem
+                    de servidores externos (exceto pela fonte Inter), você pode usar o
+                    AgeMaster mesmo sem conexão com a internet.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    Como posso compartilhar o AgeMaster?
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="answer">
+                    Você pode compartilhar o link do AgeMaster ou baixar todos os arquivos
+                    e hospedar em seu próprio servidor. O projeto é open-source e pode ser
+                    usado livremente.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CRÉDITOS ===== -->
+        <div class="card" style="text-align:center; background:linear-gradient(135deg, #f5f3ff, #ede9fe); border:1px solid #6c63ff20;">
+            <h2 style="justify-content:center;"><span class="icon">💜</span> Feito com ♥</h2>
+            <p style="font-size:16px; max-width:500px; margin:0 auto;">
+                Desenvolvido por <strong>Pablo Gonçalves Santos</strong> com a poderosa
+                ajuda do <strong>DeepSeek</strong> 🚀
+            </p>
+            <p style="font-size:14px; color:#6b7280; margin-top:8px;">
+                © 2026 AgeMaster • Todos os direitos reservados
+            </p>
+            <div style="display:flex; justify-content:center; gap:12px; margin-top:12px;">
+                <span style="padding:4px 12px; background:#6c63ff20; border-radius:12px; font-size:12px; color:#5a52d5;">📄 HTML</span>
+                <span style="padding:4px 12px; background:#6c63ff20; border-radius:12px; font-size:12px; color:#5a52d5;">🎨 CSS</span>
+                <span style="padding:4px 12px; background:#6c63ff20; border-radius:12px; font-size:12px; color:#5a52d5;">⚡ JavaScript</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // ===== DROPDOWN =====
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownContent = document.getElementById('dropdownContent');
+        const dropdownClose = document.getElementById('dropdownClose');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.toggle('show');
+            arrowIcon.classList.toggle('rotated');
+        });
+
+        dropdownClose.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownContent.classList.remove('show');
+            arrowIcon.classList.remove('rotated');
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            }
+        });
+
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownContent.classList.remove('show');
+                arrowIcon.classList.remove('rotated');
+            });
+        });
+
+        // ===== FAQ TOGGLE =====
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.toggle');
+
+            // Fecha outras FAQs
+            document.querySelectorAll('.faq-item .answer').forEach(a => {
+                if (a !== answer) {
+                    a.classList.remove('show');
+                    a.previousElementSibling.querySelector('.toggle').classList.remove('open');
+                }
+            });
+
+            answer.classList.toggle('show');
+            toggle.classList.toggle('open');
+        }
+
+        // ===== ANIMAÇÃO AO SCROLL =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `all 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+
+</body>
+</html>
